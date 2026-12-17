@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111d33" />
+    <title>CB Ferreries · Panel de temporada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./brand.css" />
+    <link rel="stylesheet" href="./components.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#calendario" aria-label="CB Ferreries inicio">
+          <img class="brand-logo" src="./logo-cb-ferreries.png" alt="" />
+          <span class="brand-name">FERRERIES <small>BASKETBALL</small></span>
+        </a>
+        <div class="season-label">TEMPORADA <strong>2026 / 27</strong></div>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <button class="nav-item active" data-tab="calendario"><span class="nav-icon">▦</span>Calendario</button>
+          <button class="nav-item" data-tab="resultados"><span class="nav-icon">◉</span>Resultados y clasificación</button>
+          <button class="nav-item" data-tab="analisis" aria-label="Análisis de partido"><span class="nav-icon">◒</span>Análisis de partidos</button>
+          <button class="nav-item" data-tab="jugadores"><span class="nav-icon">♙</span>Jugadores</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="source-card"><span class="source-dot"></span><div><small>FUENTE DE DATOS</small><strong>Federación FBIB</strong></div><a href="https://www.fbib.es/equipo/10454" target="_blank" rel="noreferrer" aria-label="Abrir equipo en FBIB">↗</a></div>
+          <div class="sidebar-foot">CB FERRERIES <span>·</span> MENORCA</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="crumb"><span>CB Ferreries</span><b>/</b><strong id="crumbTitle">Calendario</strong></div>
+          <div class="top-actions"><span class="live-pill"><i></i> FBIB · COMPETICIÓN OFICIAL</span><button id="refreshBtn" class="import-button">↻ <span>Actualizar</span></button></div>
+        </header>
+        <div id="notice" class="notice"><span>i</span><div><strong>Conectando con FBIB…</strong><p>Estamos cargando el calendario y las estadísticas disponibles.</p></div><a href="https://www.fbib.es/equipo/10454" target="_blank" rel="noreferrer">Ver competición ↗</a></div>
+
+        <section class="view active" id="view-calendario">
+          <div class="page-heading"><div><div class="eyebrow">COMPETICIONES FBIB · JUNIOR MASCULÍ INTERILLES</div><h1>Calendario</h1><p class="subtitle">El próximo partido se destaca. Las competiciones de 2026 y 2027 permanecen separadas.</p><label class="phase-label" for="phaseSelect">FASE <select id="phaseSelect" class="select-control"><option value="4200">2026 · IB-RED Interilles · Grup B-1</option><option value="4340">2027 · Fase Final IB-RED · G.5</option></select></label></div></div>
+          <div class="featured-grid calendar-feature"><article class="panel feature-match"><div class="eyebrow">PRÓXIMO PARTIDO · FASE SELECCIONADA</div><div id="featuredNext" class="featured-content">Cargando calendario FBIB…</div></article></div>
+          <article class="panel table-panel"><div class="panel-head schedule-head"><div><div class="eyebrow">JORNADAS</div><h2>Calendario completo</h2></div></div><div class="table-scroll"><table><thead><tr><th>JORNADA</th><th>FECHA</th><th>PARTIDO</th><th>MARCADOR</th><th>ESTADO</th><th></th></tr></thead><tbody id="matchTable"><tr><td colspan="6" class="table-empty">Cargando partidos de FBIB…</td></tr></tbody></table></div></article>
+        </section>
+        <section class="view" id="view-resultados">
+          <div class="page-heading"><div><div class="eyebrow">RESULTADOS · CLASIFICACIÓN OFICIAL FBIB</div><h1>Resultados y clasificación</h1><p id="resultsPhaseNote" class="subtitle">Fase seleccionada</p></div></div>
+          <div class="featured-grid"><article class="panel feature-match last-match"><div class="eyebrow">ÚLTIMO RESULTADO · FASE SELECCIONADA</div><div id="featuredLast" class="featured-content">Cargando resultados FBIB…</div></article></div>
+          <div class="classification-grid"><article class="panel"><div class="panel-head"><div><div class="eyebrow">CLASIFICACIÓN OFICIAL</div><h2 id="classificationTitle">FBIB · fase 2026</h2></div><a id="classificationLink" href="https://www.fbib.es/equipo/10454" target="_blank" rel="noreferrer">Abrir FBIB ↗</a></div><div id="classificationContent" class="classification-content"></div></article></div>
+          <article class="panel table-panel"><div class="panel-head schedule-head"><div><div class="eyebrow">RESULTADOS</div><h2>Partidos disputados</h2></div></div><div class="table-scroll"><table><thead><tr><th>JORNADA</th><th>FECHA</th><th>PARTIDO</th><th>MARCADOR</th><th>RESULTADO</th><th></th></tr></thead><tbody id="resultTable"><tr><td colspan="6" class="table-empty">Cargando resultados FBIB…</td></tr></tbody></table></div></article>
+        </section>
+
+        <section class="view" id="view-analisis"><div class="page-heading"><div><div class="eyebrow">FASE FBIB SELECCIONADA</div><h1>Análisis de partidos</h1><p class="subtitle">Desglose por cuartos, eficacia y aportación individual según el acta.</p><p id="analysisPhaseNote" class="phase-note"></p></div><select id="gameSelect" class="select-control"><option value="">Selecciona un partido</option></select></div><div id="analysisContent" class="analysis-layout"><div class="panel analysis-empty"><div class="empty-icon">⌁</div><h2>Selecciona un partido</h2><p>Selecciona un partido disputado para analizar sus parciales, tiros y aportaciones individuales según el acta federativa.</p><a href="https://www.fbib.es/equipo/10454" target="_blank" rel="noreferrer">Consultar actas FBIB ↗</a></div></div></section>
+
+        <section class="view" id="view-jugadores"><div class="page-heading"><div><div class="eyebrow">RENDIMIENTO INDIVIDUAL · ESTADÍSTICAS FBIB</div><h1>Jugadores</h1><p class="subtitle">Aportación individual de cada jugador según los datos publicados por FBIB.</p><p id="playersPhaseNote" class="phase-note"></p></div><select id="playerProfileSelect" class="select-control" aria-label="Selecciona un jugador"><option value="">Selecciona un jugador</option></select></div><div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>JUGADOR</th><th>GP</th><th>MIN</th><th>PTS</th><th>TC %</th><th>2P %</th><th>3P %</th><th>TL %</th><th>REB</th><th>AST</th><th>VAL</th></tr></thead><tbody id="playerTable"><tr><td colspan="11" class="table-empty">Las estadísticas individuales aparecerán aquí al sincronizar las actas de esta fase.</td></tr></tbody></table></div></div><div class="player-note">Los porcentajes se calculan como tiros convertidos / intentados. La ficha individual se calcula a partir de las estadísticas de las actas publicadas.</div><div id="playerProfile"><div class="panel analysis-empty"><h2>Selecciona un jugador</h2><p>Verás sus porcentajes de tiro, aportación de temporada y rendimiento en cada partido.</p></div></div></section>
+
+        <footer class="footer">CB Ferreries · Panel de análisis <span>Datos vinculados a FBIB</span></footer>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
